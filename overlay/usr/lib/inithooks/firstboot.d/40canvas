@@ -5,6 +5,11 @@
 
 [ -e "$INITHOOKS_CONF" ] && . "$INITHOOKS_CONF"
 
-printf '%s' "$APP_PASS" \
-    | "$INITHOOKS_PATH/bin/canvas.py" --pass-stdin \
+if [ -n "${APP_PASS:-}" ]; then
+    printf '%s' "$APP_PASS" \
+        | "$INITHOOKS_PATH/bin/canvas.py" --pass-stdin \
+            --email="$APP_EMAIL" --domain="$APP_DOMAIN"
+else
+    "$INITHOOKS_PATH/bin/canvas.py" \
         --email="$APP_EMAIL" --domain="$APP_DOMAIN"
+fi
