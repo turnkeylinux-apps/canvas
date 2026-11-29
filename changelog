@@ -3,6 +3,7 @@ turnkey-canvas-19.1 (1) turnkey; urgency=medium
   * Prompt for the Canvas administrator password during interactive first
     boot when no password was supplied by the deployment platform.
   * Preserve standard-input password handling for preseeded deployments.
+  * Keep the Canvas build on its existing Ruby 3.4.10 runtime.
 
  -- Liraz Siri <liraz@liraz.org>  Sat, 28 Nov 2026 21:00:00 +0000
 
