@@ -314,6 +314,10 @@ page_read=$(curl "${curl_args[@]}" -H 'Accept: application/json' \
 require_contains "$page_read" 'Stateful Canvas v19 content round trip' \
     "Canvas course content response"
 
+# Run real queue jobs and verify the imported content in clean courses.
+python3 /run/tkl-v19-tests/tests/content_transfers.py "$cookie" "$course_id" "$page_url" \
+    <<<"$csrf_token" || fail "Canvas content transfers failed"
+
 db_course=$(su postgres -c \
     "psql --tuples-only --no-align canvas_production --command=\"SELECT name || '|' || course_code FROM courses WHERE id=$course_id\"")
 [[ $db_course = "$course_name|$course_code" ]] \
@@ -396,12 +400,12 @@ yarn_candidate=$(sed -n 's/^  Candidate: //p' <<<"$yarn_policy" | head -n 1)
 [[ -n $yarn_candidate && $yarn_candidate != '(none)' ]] \
     || fail "official Yarn update channel did not return a candidate"
 
-echo "PASS: Canvas login, course/user/content round trip, restart, mail, management, PostgreSQL, Redis, jobs, assets, QTI, RCE and real updater apply"
+echo "PASS: Canvas login, course/user/content round trip, course, ZIP and QTI export and reimport, restart, mail, management, PostgreSQL, Redis, jobs, assets, QTI, RCE and real updater apply"
 echo "version=$version rails=$rails_version yarn=$yarn_version canvas_commit=$canvas_commit rce_commit=$rce_commit"
 cat > "$TKL_TEST_RESULT" <<EOF
 package_source=official Canvas prod at $canvas_commit and official RCE at $rce_commit
 installed_version=Canvas production release $version on Rails $rails_version, Ruby $ruby_version and Yarn $yarn_version
-runtime_checks=HTTPS firstboot login, course/user/content round trip, service restart, Postfix mail configuration, Webmin management, PostgreSQL, Redis, background jobs, compiled assets, pinned QTI importer with positive conversion and out-of-root rejection, RCE, real prior-to-current updater apply and official Yarn metadata passed
+runtime_checks=HTTPS firstboot login, course/user/content round trip, course, ZIP and QTI export and reimport, service restart, Postfix mail configuration, Webmin management, PostgreSQL, Redis, background jobs, compiled assets, pinned QTI importer with positive conversion and out-of-root rejection, RCE, real prior-to-current updater apply and official Yarn metadata passed
 updater_command=turnkey-canvas-update --check; turnkey-canvas-update --apply --dry-run; real --apply from Canvas $PREVIOUS_CANVAS_COMMIT and RCE $PREVIOUS_RCE_COMMIT; apt-get update for official Yarn source
 updater_result=applied official Canvas commit $candidate with tree $candidate_tree and RCE commit $candidate_rce; backup $update_apply_backup_id; apply log SHA256 $update_apply_log_sha256; Yarn package $yarn_candidate
 updater_channel=official Canvas prod, Canvas RCE master and signed official Yarn APT channels
