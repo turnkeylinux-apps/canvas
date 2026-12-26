@@ -1,3 +1,12 @@
+turnkey-canvas-19.1.2 (1) turnkey; urgency=medium
+
+  * Let Canvas background workers start with the bundled production Rails
+    runtime so course content, file and quiz transfers can finish.
+  * Verify Common Cartridge, ZIP and QTI export and import in appliance
+    acceptance tests, including the content recovered in clean courses.
+
+ -- Liraz Siri <liraz@turnkeylinux.org>  Sat, 26 Dec 2026 16:10:00 +0800
+
 turnkey-canvas-19.1.1 (1) turnkey; urgency=high
 
   * Generate a unique machine ID when a fresh installation starts, so
