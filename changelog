@@ -1,3 +1,14 @@
+turnkey-canvas-19.1.3 (1) turnkey; urgency=high
+
+  * Generate image previews and complete course, file and quiz transfers
+    with a 2 GiB memory limit per background worker, as in 19.1.2.
+  * Check PNG and JPEG previews in the upload test so a placeholder
+    cannot pass as a completed thumbnail.
+  * Match the APT identifier and backup profile to each image format.
+  * Include TKLBAM 1.5.14 and Debian security updates.
+
+ -- Liraz Siri <liraz@turnkeylinux.org>  Mon, 28 Dec 2026 10:48:00 +0800
+
 turnkey-canvas-19.1.2 (1) turnkey; urgency=medium
 
   * Let Canvas background workers start with the bundled production Rails
