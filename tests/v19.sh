@@ -318,6 +318,9 @@ require_contains "$page_read" 'Stateful Canvas v19 content round trip' \
 python3 /run/tkl-v19-tests/tests/content_transfers.py "$cookie" "$course_id" "$page_url" \
     <<<"$csrf_token" || fail "Canvas content transfers failed"
 
+python3 /run/tkl-v19-tests/tests/thumbnails.py "$cookie" "$course_id" \
+    <<<"$csrf_token" || fail "Canvas image thumbnails failed"
+
 db_course=$(su postgres -c \
     "psql --tuples-only --no-align canvas_production --command=\"SELECT name || '|' || course_code FROM courses WHERE id=$course_id\"")
 [[ $db_course = "$course_name|$course_code" ]] \
